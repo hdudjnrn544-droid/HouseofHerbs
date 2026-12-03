@@ -80,6 +80,73 @@ function PageHero({ eyebrow, title, text, image }) {
   );
 }
 
+function BotanicalOrbit() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const orbitItems = [
+    { title: products[0].name, type: `Shop · ${products[0].category}`, image: products[0].image, path: `/shop/${products[0].id}` },
+    { title: products[5].name, type: `Shop · ${products[5].category}`, image: products[5].image, path: `/shop/${products[5].id}` },
+    ...["ashwagandha", "lavender", "turmeric"].map((id) => {
+      const herb = herbs.find((item) => item.id === id);
+      return { title: herb.commonName, type: "Herb library", image: herb.image, path: `/herbs/${herb.id}` };
+    })
+  ];
+
+  const move = (direction) => {
+    setActiveIndex((index) => (index + direction + orbitItems.length) % orbitItems.length);
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      move(1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      move(-1);
+    }
+  };
+
+  return (
+    <section className="botanical-orbit" aria-labelledby="botanical-orbit-title" onKeyDown={handleKeyDown}>
+      <div className="botanical-orbit-heading">
+        <p className="eyebrow">A CLOSER LOOK</p>
+        <h2 id="botanical-orbit-title">Explore the collection in 3D.</h2>
+        <p>Rotate through selected botanicals and open any item for its full profile.</p>
+      </div>
+      <div className="orbit-stage" role="region" aria-label="Interactive 3D botanical carousel">
+        {orbitItems.map((item, index) => {
+          const offset = ((index - activeIndex + orbitItems.length + Math.floor(orbitItems.length / 2)) % orbitItems.length) - Math.floor(orbitItems.length / 2);
+          return (
+            <Link
+              className={`orbit-card${offset === 0 ? " is-active" : ""}`}
+              to={item.path}
+              key={item.title}
+              aria-current={offset === 0 ? "true" : undefined}
+              aria-label={`${item.title}, ${item.type}`}
+              style={{
+                "--orbit-x": `${offset * 145}px`,
+                "--orbit-z": `${(2 - Math.abs(offset)) * 30}px`,
+                "--orbit-angle": `${offset * -19}deg`,
+                "--orbit-opacity": 1 - Math.abs(offset) * 0.2,
+                zIndex: 5 - Math.abs(offset)
+              }}
+            >
+              <img src={item.image} alt="" onError={(event) => { event.currentTarget.src = fallbackImage; }} />
+              <span className="orbit-card-shade" />
+              <span className="orbit-card-copy"><small>{item.type}</small><strong>{item.title}</strong><span>Open item ↗</span></span>
+            </Link>
+          );
+        })}
+      </div>
+      <div className="orbit-controls">
+        <button type="button" onClick={() => move(-1)} aria-label="Show previous botanical">←</button>
+        <span aria-live="polite">{activeIndex + 1} / {orbitItems.length}</span>
+        <button type="button" onClick={() => move(1)} aria-label="Show next botanical">→</button>
+      </div>
+      <p className="orbit-hint">Use the arrows or ← / → keys to rotate</p>
+    </section>
+  );
+}
+
 function HomePage() {
   return (
     <>
@@ -100,6 +167,7 @@ function HomePage() {
         <h2>A little closer to nature.</h2>
         <p>A place to discover herbs, explore botanical products, and build a more intentional relationship with wellness.</p>
       </section>
+      <BotanicalOrbit />
       <section className="learn-section">
         <div className="learn-image"></div>
         <div className="learn-content">
@@ -223,9 +291,9 @@ function HerbProfilePage() {
 }
 
 const recipes = [
-  { id: "calming-evening-tea", title: "Calming Evening Tea", category: "Tea", image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=900", summary: "A gentle, caffeine-free placeholder recipe featuring chamomile and lemon balm.", note: "Recipe details and exact quantities require review by a qualified herbal practitioner." },
-  { id: "golden-milk", title: "Golden Milk Ritual", category: "Blend", image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=900", summary: "A warming plant-based drink built around turmeric and aromatic spices.", note: "Use food-grade ingredients and review medication interactions before use." },
-  { id: "garden-herb-infusion", title: "Garden Herb Infusion", category: "Infusion", image: "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=900", summary: "A simple floral and aromatic infusion for a refreshing everyday ritual.", note: "For educational use only; identify plants carefully before preparation." }
+  { id: "calming-evening-tea", title: "Calming Evening Tea", category: "Tea", image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=900", summary: "A gentle, caffeine-free placeholder recipe featuring chamomile and lemon balm.", note: "Recipe details and exact quantities require review by a qualified herbal practitioner.", relatedHerbs: ["chamomile", "lemon-balm"] },
+  { id: "golden-milk", title: "Golden Milk Ritual", category: "Blend", image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=900", summary: "A warming plant-based drink built around turmeric and aromatic spices.", note: "Use food-grade ingredients and review medication interactions before use.", relatedHerbs: ["turmeric", "ginger"] },
+  { id: "garden-herb-infusion", title: "Garden Herb Infusion", category: "Infusion", image: "https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=900", summary: "A simple floral and aromatic infusion for a refreshing everyday ritual.", note: "For educational use only; identify plants carefully before preparation.", relatedHerbs: ["lavender", "peppermint"] }
 ];
 
 function RecipesPage() {
@@ -234,10 +302,10 @@ function RecipesPage() {
       <PageHero eyebrow="RECIPES AND REMEDIES" title="Plant-inspired rituals." text="Education-first recipes and botanical preparations. All details remain clearly distinct from medical treatment." />
       <section className="editorial-grid">
         {recipes.map((recipe) => (
-          <article className="editorial-card" key={recipe.id}>
+          <Link className="editorial-card" to={`/recipes/${recipe.id}`} key={recipe.id}>
             <img src={recipe.image} alt="" onError={(event) => { event.currentTarget.src = fallbackImage; }} />
-            <div><p className="eyebrow">{recipe.category}</p><h2>{recipe.title}</h2><p>{recipe.summary}</p><p className="placeholder-note">{recipe.note}</p></div>
-          </article>
+            <div><p className="eyebrow">{recipe.category}</p><h2>{recipe.title}</h2><p>{recipe.summary}</p><span className="feature-card-link">Read recipe ↗</span></div>
+          </Link>
         ))}
       </section>
       <section className="safety-banner"><h2>Use plants responsibly</h2><p>These placeholders are not medical advice. Verify plant identity, allergies, contraindications, medication interactions, and local food safety guidance before use.</p><Link to="/herbs" className="primary-button">Explore botanical profiles</Link></section>
@@ -245,10 +313,38 @@ function RecipesPage() {
   );
 }
 
+function RecipeDetailPage() {
+  const { recipeId } = useParams();
+  const recipe = recipes.find((item) => item.id === recipeId);
+  if (!recipe) return <Navigate to="/recipes" replace />;
+  const relatedHerbs = recipe.relatedHerbs.map((id) => herbs.find((herb) => herb.id === id)).filter(Boolean);
+
+  return (
+    <main>
+      <article className="detail-page">
+        <Link className="back-link" to="/recipes">← Back to recipes</Link>
+        <div className="detail-layout">
+          <div className="detail-image"><img src={recipe.image} alt="" onError={(event) => { event.currentTarget.src = fallbackImage; }} /></div>
+          <div className="detail-copy">
+            <p className="eyebrow">{recipe.category} · RECIPE NOTES</p>
+            <h1>{recipe.title}</h1>
+            <p>{recipe.summary}</p>
+            <p className="placeholder-note">{recipe.note}</p>
+            <p>Preparation steps and quantities are intentionally not provided until the recipe is reviewed for safety and accuracy.</p>
+            <h2>Plants featured</h2>
+            <div className="related-links">{relatedHerbs.map((herb) => <Link key={herb.id} to={`/herbs/${herb.id}`}>{herb.commonName} ↗</Link>)}</div>
+            <Link className="text-button" to="/herbs">Read botanical safety profiles</Link>
+          </div>
+        </div>
+      </article>
+    </main>
+  );
+}
+
 const journalPosts = [
-  { title: "The quiet life of medicinal gardens", category: "Cultivation", image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900", text: "Placeholder editorial: a seasonal look at how thoughtful cultivation supports plant quality and biodiversity." },
-  { title: "Reading a botanical label", category: "Education", image: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=900", text: "Placeholder editorial: understand common names, scientific names, plant parts, and evidence labels." },
-  { title: "A considered approach to sourcing", category: "Sourcing", image: "https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=900", text: "Placeholder editorial: sustainable sourcing, traceability, and the questions to ask suppliers." }
+  { id: "medicinal-gardens", title: "The quiet life of medicinal gardens", category: "Cultivation", image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900", text: "Placeholder editorial: a seasonal look at how thoughtful cultivation supports plant quality and biodiversity." },
+  { id: "botanical-labels", title: "Reading a botanical label", category: "Education", image: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=900", text: "Placeholder editorial: understand common names, scientific names, plant parts, and evidence labels." },
+  { id: "responsible-sourcing", title: "A considered approach to sourcing", category: "Sourcing", image: "https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=900", text: "Placeholder editorial: sustainable sourcing, traceability, and the questions to ask suppliers." }
 ];
 
 function JournalPage() {
@@ -257,29 +353,78 @@ function JournalPage() {
       <PageHero eyebrow="BOTANICAL JOURNAL" title="Notes from the apothecary." text="Stories, plant knowledge, and responsible ideas for a closer relationship with nature." />
       <section className="journal-grid">
         {journalPosts.map((post) => (
-          <article className="journal-card" key={post.title}>
+          <Link className="journal-card" to={`/journal/${post.id}`} key={post.id}>
             <img src={post.image} alt="" onError={(event) => { event.currentTarget.src = fallbackImage; }} />
-            <div><p className="eyebrow">{post.category}</p><h2>{post.title}</h2><p>{post.text}</p></div>
-          </article>
+            <div><p className="eyebrow">{post.category}</p><h2>{post.title}</h2><p>{post.text}</p><span className="feature-card-link">Read article ↗</span></div>
+          </Link>
         ))}
       </section>
     </main>
   );
 }
 
+function JournalArticlePage() {
+  const { articleId } = useParams();
+  const article = journalPosts.find((post) => post.id === articleId);
+  if (!article) return <Navigate to="/journal" replace />;
+
+  return (
+    <main>
+      <article className="detail-page">
+        <Link className="back-link" to="/journal">← Back to journal</Link>
+        <div className="journal-article">
+          <img src={article.image} alt="" onError={(event) => { event.currentTarget.src = fallbackImage; }} />
+          <div>
+            <p className="eyebrow">{article.category} · BOTANICAL JOURNAL</p>
+            <h1>{article.title}</h1>
+            <p className="journal-lead">{article.text}</p>
+            <p className="placeholder-note">This article is placeholder editorial content and should be reviewed and completed by the House of Herbs team before publication.</p>
+            <p>Plant knowledge depends on accurate identification, transparent sourcing, and clear evidence. This page is a starting point for the topic, not a substitute for expert review or professional advice.</p>
+            <p>We will expand this article with researched references, regional context, and practical guidance once the underlying information has been verified.</p>
+            <Link className="primary-button" to="/herbs">Explore the Herb Library</Link>
+          </div>
+        </div>
+      </article>
+    </main>
+  );
+}
+
+const wellnessServices = [
+  { id: "botanical-education", title: "Botanical Education", text: "Placeholder service page content. Provide educational guidance on plants, teas, and traditional contexts." },
+  { id: "product-discovery", title: "Product Discovery", text: "Placeholder service page content. Explore collection categories and identify questions to discuss with a qualified professional." },
+  { id: "seasonal-rituals", title: "Seasonal Wellness Rituals", text: "Placeholder service page content. Learn about non-clinical routines and responsible, everyday plant use." }
+];
+
 function WellnessPage() {
-  const services = [
-    ["Botanical Education", "Placeholder service page content. Provide educational guidance on plants, teas, and traditional contexts."],
-    ["Product Discovery", "Placeholder service page content. Explore collection categories and identify questions to discuss with a qualified professional."],
-    ["Seasonal Wellness Rituals", "Placeholder service page content. Learn about non-clinical routines and responsible, everyday plant use."]
-  ];
   return (
     <main>
       <PageHero eyebrow="WELLNESS SERVICES" title="Make room for well-being." text="Wellness information and botanical education, with no automated diagnosis or booking." />
       <section className="service-grid">
-        {services.map(([title, text]) => <article key={title}><p className="eyebrow">HOUSE OF HERBS</p><h2>{title}</h2><p>{text}</p></article>)}
+        {wellnessServices.map((service) => <Link className="service-card" to={`/wellness/${service.id}`} key={service.id}><p className="eyebrow">HOUSE OF HERBS</p><h2>{service.title}</h2><p>{service.text}</p><span className="feature-card-link">Learn more ↗</span></Link>)}
       </section>
       <section className="contact-band"><h2>Ask about an offering</h2><p>Contact us for verified service information and availability.</p><Link to="/contact" className="primary-button">Contact House of Herbs</Link></section>
+    </main>
+  );
+}
+
+function WellnessServicePage() {
+  const { serviceId } = useParams();
+  const service = wellnessServices.find((item) => item.id === serviceId);
+  if (!service) return <Navigate to="/wellness" replace />;
+
+  return (
+    <main>
+      <article className="detail-page">
+        <Link className="back-link" to="/wellness">← Back to wellness</Link>
+        <section className="service-detail">
+          <p className="eyebrow">WELLNESS SERVICES · INFORMATION</p>
+          <h1>{service.title}</h1>
+          <p>{service.text}</p>
+          <p className="placeholder-note">This service description is placeholder information. No appointments or clinical services can be booked through this website.</p>
+          <h2>Explore related information</h2>
+          <div className="related-links"><Link to="/herbs">Herb Library ↗</Link><Link to="/recipes">Recipes and Remedies ↗</Link><Link to="/contact">Contact us ↗</Link></div>
+        </section>
+      </article>
     </main>
   );
 }
@@ -378,7 +523,10 @@ function App() {
         <Route path="/herbs/:herbId" element={<HerbProfilePage />} />
         <Route path="/wellness" element={<WellnessPage />} />
         <Route path="/recipes" element={<RecipesPage />} />
+        <Route path="/recipes/:recipeId" element={<RecipeDetailPage />} />
         <Route path="/journal" element={<JournalPage />} />
+        <Route path="/journal/:articleId" element={<JournalArticlePage />} />
+        <Route path="/wellness/:serviceId" element={<WellnessServicePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

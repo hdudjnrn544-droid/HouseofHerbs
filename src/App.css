@@ -1098,6 +1098,157 @@ button {
   padding: 80px 8%;
 }
 
+.botanical-orbit {
+  overflow: hidden;
+  padding: 76px 24px 64px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(116, 139, 103, 0.3), transparent 58%),
+    #203c2d;
+  color: #f6f3e9;
+  text-align: center;
+}
+
+.botanical-orbit-heading h2 {
+  color: #f6f3e9;
+  font: 400 clamp(32px, 4.5vw, 48px)/1.15 'Playfair Display', serif;
+}
+
+.botanical-orbit-heading > p:last-child {
+  color: #c4cbbd;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 14px auto 0;
+  max-width: 520px;
+}
+
+.orbit-stage {
+  position: relative;
+  width: min(100%, 930px);
+  height: 390px;
+  margin: 22px auto 0;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.orbit-card {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  display: block;
+  width: min(300px, 68vw);
+  height: 330px;
+  overflow: hidden;
+  border: 1px solid rgba(246, 243, 233, 0.45);
+  background: #294634;
+  color: #fff;
+  text-align: left;
+  transform:
+    translateX(calc(-50% + var(--orbit-x)))
+    translateZ(var(--orbit-z))
+    rotateY(var(--orbit-angle));
+  opacity: var(--orbit-opacity);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.25);
+  transition: transform 650ms cubic-bezier(0.2, 0.75, 0.2, 1), opacity 450ms ease, box-shadow 450ms ease;
+  transform-style: preserve-3d;
+}
+
+.orbit-card.is-active {
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.38);
+}
+
+.orbit-card:focus-visible {
+  outline: 3px solid #d6b77f;
+  outline-offset: 5px;
+}
+
+.orbit-card img,
+.orbit-card-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.orbit-card img {
+  object-fit: cover;
+  transition: transform 700ms ease;
+}
+
+.orbit-card:hover img {
+  transform: scale(1.05);
+}
+
+.orbit-card-shade {
+  background: linear-gradient(180deg, transparent 22%, rgba(18, 35, 25, 0.18) 45%, rgba(18, 35, 25, 0.92));
+}
+
+.orbit-card-copy {
+  position: absolute;
+  inset: auto 22px 24px;
+  display: grid;
+  gap: 8px;
+  transform: translateZ(24px);
+}
+
+.orbit-card-copy small {
+  color: #e2c590;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.orbit-card-copy strong {
+  font: 400 26px/1.15 'Playfair Display', serif;
+}
+
+.orbit-card-copy > span {
+  font-size: 10px;
+  letter-spacing: 0.8px;
+}
+
+.orbit-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 2px;
+}
+
+.orbit-controls button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(246, 243, 233, 0.55);
+  border-radius: 50%;
+  background: transparent;
+  color: #f6f3e9;
+  font-size: 20px;
+}
+
+.orbit-controls button:hover {
+  background: #c3a16d;
+  border-color: #c3a16d;
+  color: #203c2d;
+}
+
+.orbit-controls button:focus-visible {
+  outline: 2px solid #d6b77f;
+  outline-offset: 3px;
+}
+
+.orbit-controls span,
+.orbit-hint {
+  color: #c4cbbd;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.orbit-hint {
+  margin-top: 14px;
+  font-size: 9px;
+}
+
 .feature-card,
 .editorial-card,
 .journal-card {
@@ -1150,6 +1301,84 @@ button {
   color: #72542d;
   font-size: 11px;
   margin-top: 18px;
+}
+
+.feature-card-link {
+  display: inline-block;
+  color: #72542d;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+.editorial-card,
+.journal-card,
+.service-card {
+  display: block;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.editorial-card:hover,
+.journal-card:hover,
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.editorial-card:focus-visible,
+.journal-card:focus-visible,
+.service-card:focus-visible,
+.feature-card:focus-visible {
+  outline: 2px solid #a17b48;
+  outline-offset: 3px;
+}
+
+.service-card {
+  padding: 32px;
+  background: #f1f0e8;
+  border-top: 3px solid #c3a16d;
+}
+
+.journal-article {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.journal-article > img {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  margin-bottom: 32px;
+}
+
+.journal-article h1,
+.service-detail h1 {
+  color: #294332;
+  font: 400 clamp(38px, 5vw, 58px)/1.08 'Playfair Display', serif;
+  margin-bottom: 18px;
+}
+
+.journal-article > div > p:not(.eyebrow),
+.service-detail > p:not(.eyebrow) {
+  color: #687363;
+  line-height: 1.85;
+  margin: 18px 0;
+}
+
+.journal-article .journal-lead {
+  font-size: 17px;
+}
+
+.service-detail {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 35px;
+  background: #f1f0e8;
+}
+
+.service-detail h2 {
+  color: #294332;
+  font: 400 28px 'Playfair Display', serif;
+  margin-top: 30px;
 }
 
 .herb-profile-page {
@@ -1592,6 +1821,21 @@ button {
     padding: 55px 5%;
   }
 
+  .botanical-orbit {
+    padding: 58px 12px 48px;
+  }
+
+  .orbit-stage {
+    height: 330px;
+    perspective: 850px;
+  }
+
+  .orbit-card {
+    top: 25px;
+    width: min(250px, 70vw);
+    height: 270px;
+  }
+
   .detail-page {
     padding: 35px 5% 65px;
   }
@@ -1628,5 +1872,12 @@ button {
     margin-left: 5%;
     margin-right: 5%;
     padding: 35px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-card,
+  .orbit-card img {
+    transition: none;
   }
 }
