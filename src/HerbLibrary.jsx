@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { featuredHerb, herbCategories, herbs } from "./herbs.js";
 import fallbackImage from "./assets/hero.png";
 
@@ -12,151 +13,12 @@ function normalize(value) {
     .toLowerCase();
 }
 
-function HerbProfile({ herb, onClose, onSelectRelated }) {
-  const dialogRef = useRef(null);
-  const relatedHerbs = herb.relatedIds
-    .map((id) => herbs.find((item) => item.id === id))
-    .filter(Boolean);
-
-  useEffect(() => {
-    dialogRef.current?.focus();
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") onClose();
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [onClose]);
-
-  return (
-    <div
-      className="herb-dialog-backdrop"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
-      <section
-        className="herb-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="herb-profile-title"
-        tabIndex={-1}
-        ref={dialogRef}
-      >
-        <button
-          className="herb-dialog-close"
-          type="button"
-          onClick={onClose}
-          aria-label="Close botanical profile"
-        >
-          ×
-        </button>
-        <img
-          className="herb-profile-image"
-          src={herb.image}
-          alt={`Illustrative botanical photograph for ${herb.commonName}; species not confirmed`}
-          onError={(event) => {
-            event.currentTarget.src = fallbackImage;
-          }}
-        />
-        <div className="herb-profile-content">
-          <p className="eyebrow">BOTANICAL PROFILE · {herb.evidenceLevel}</p>
-          <h2 id="herb-profile-title">{herb.commonName}</h2>
-          <p className="herb-profile-scientific">
-            <i>{herb.scientificName}</i> · {herb.family}
-          </p>
-          <p className="herb-image-note">{herb.imageNote}</p>
-
-          <dl className="herb-profile-facts">
-            <div>
-              <dt>Native region</dt>
-              <dd>{herb.nativeRegion}</dd>
-            </div>
-            <div>
-              <dt>Classification</dt>
-              <dd>{herb.plantClassification.join(" · ")}</dd>
-            </div>
-            <div>
-              <dt>Parts used / documented</dt>
-              <dd>{herb.partsUsed.join(", ")}</dd>
-            </div>
-          </dl>
-
-          <div className="herb-profile-sections">
-            <ProfileField title="Botanical description" value={herb.botanicalDescription} />
-            <ProfileField title="Traditional and cultural context" value={herb.traditionalUses} />
-            <ProfileField title="Chemical constituents" value={herb.chemicalConstituents} />
-            <ProfileField title="Scientific research" value={herb.scientificResearch} />
-            <ProfileField title="Human clinical evidence" value={herb.humanClinicalEvidence} />
-            <ProfileField title="Traditional preparation" value={herb.traditionalPreparation} />
-            <ProfileField title="Cultivation" value={herb.cultivation} />
-            <ProfileField title="Safety concerns" value={herb.safetyConcerns} />
-            <ProfileField title="Possible medication interactions" value={herb.medicationInteractions} />
-            <ProfileField title="Toxicity" value={herb.toxicityInformation} />
-            <ProfileField title="Conservation status" value={herb.conservationStatus} />
-          </div>
-
-          {relatedHerbs.length > 0 && (
-            <section className="herb-related" aria-labelledby="related-plants-title">
-              <h3 id="related-plants-title">Related plants</h3>
-              <div>
-                {relatedHerbs.map((related) => (
-                  <button
-                    key={related.id}
-                    type="button"
-                    onClick={() => onSelectRelated(related)}
-                  >
-                    {related.commonName}
-                  </button>
-                ))}
-              </div>
-            </section>
-          )}
-
-          <section className="herb-references" aria-labelledby="herb-references-title">
-            <h3 id="herb-references-title">Research and references</h3>
-            <p>
-              Database and literature search links are starting points, not
-              citations to specific studies or evidence of efficacy.
-            </p>
-            <ul>
-              {herb.references.map((reference) => (
-                <li key={reference.url}>
-                  <a href={reference.url} target="_blank" rel="noreferrer">
-                    {reference.label} ↗
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-function ProfileField({ title, value }) {
-  return (
-    <section className="herb-profile-field">
-      <h3>{title}</h3>
-      <p>{value}</p>
-    </section>
-  );
-}
-
-function HerbCard({ herb, onOpen }) {
+function HerbCard({ herb }) {
   return (
     <article className="herb-card">
-      <button
+      <Link
         className="herb-card-open"
-        type="button"
-        onClick={() => onOpen(herb)}
+        to={`/herbs/${herb.id}`}
         aria-label={`Open ${herb.commonName} botanical profile`}
       >
         <span className="herb-card-photo">
@@ -180,7 +42,7 @@ function HerbCard({ herb, onOpen }) {
           <span className="herb-card-region">{herb.nativeRegion}</span>
           <span className="herb-card-link">View botanical profile ↗</span>
         </span>
-      </button>
+      </Link>
     </article>
   );
 }
@@ -190,7 +52,6 @@ function HerbLibrary() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeLetter, setActiveLetter] = useState("");
   const [visibleCount, setVisibleCount] = useState(pageSize);
-  const [selectedHerb, setSelectedHerb] = useState(null);
 
   const availableLetters = useMemo(
     () => new Set(herbs.map((herb) => herb.commonName[0].toUpperCase())),
@@ -278,13 +139,12 @@ function HerbLibrary() {
             {featuredHerb.nativeRegion}. Explore its profile for current
             taxonomy links, research searches, and carefully qualified notes.
           </p>
-          <button
-            type="button"
+          <Link
             className="primary-button"
-            onClick={() => setSelectedHerb(featuredHerb)}
+            to={`/herbs/${featuredHerb.id}`}
           >
             Discover this plant
-          </button>
+          </Link>
         </div>
       </article>
 
@@ -358,7 +218,7 @@ function HerbLibrary() {
       {filteredHerbs.length > 0 ? (
         <div className="herb-grid">
           {filteredHerbs.slice(0, visibleCount).map((herb) => (
-            <HerbCard key={herb.id} herb={herb} onOpen={setSelectedHerb} />
+            <HerbCard key={herb.id} herb={herb} />
           ))}
         </div>
       ) : (
@@ -394,13 +254,6 @@ function HerbLibrary() {
         </p>
       </aside>
 
-      {selectedHerb && (
-        <HerbProfile
-          herb={selectedHerb}
-          onClose={() => setSelectedHerb(null)}
-          onSelectRelated={setSelectedHerb}
-        />
-      )}
     </section>
   );
 }

@@ -962,6 +962,342 @@ button {
   color: #a6b09f;
 }
 
+.navigation a.active {
+  color: #a17b48;
+  border-bottom: 1px solid #a17b48;
+  padding-bottom: 5px;
+}
+
+.footer nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 18px 0;
+  font-size: 11px;
+}
+
+.page-hero {
+  min-height: 320px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f1f0e8;
+}
+
+.page-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 70px 12%;
+}
+
+.page-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.05;
+  font-weight: 400;
+  color: #294332;
+}
+
+.page-hero-copy > p:last-child {
+  max-width: 560px;
+  color: #777b70;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+.page-hero > img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+}
+
+.page-shop {
+  background: #faf9f5;
+}
+
+.product-card .product-image {
+  display: block;
+  width: 100%;
+}
+
+.detail-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 55px 8% 90px;
+}
+
+.back-link {
+  display: inline-block;
+  color: #72542d;
+  margin-bottom: 28px;
+  font-size: 12px;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: start;
+}
+
+.detail-image {
+  min-height: 520px;
+  background: #e5e4d9;
+}
+
+.detail-image img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+}
+
+.detail-copy {
+  padding: 30px 0;
+}
+
+.detail-copy h1,
+.herb-profile-hero h1 {
+  color: #294332;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.05;
+  font-weight: 400;
+}
+
+.detail-copy > p:not(.eyebrow):not(.detail-price):not(.placeholder-note) {
+  color: #687363;
+  line-height: 1.85;
+  margin: 18px 0;
+}
+
+.detail-price {
+  margin: 18px 0;
+  font-size: 20px;
+  color: #294332;
+}
+
+.placeholder-note {
+  background: #eeeade;
+  border-left: 3px solid #a17b48;
+  color: #687363;
+  padding: 14px;
+  line-height: 1.7;
+  font-size: 12px;
+  margin: 18px 0;
+}
+
+.home-feature-grid,
+.editorial-grid,
+.journal-grid,
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 80px 8%;
+}
+
+.feature-card,
+.editorial-card,
+.journal-card {
+  background: #f1f0e8;
+  color: #253629;
+  overflow: hidden;
+}
+
+.feature-card img,
+.editorial-card > img,
+.journal-card > img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.feature-card > div,
+.editorial-card > div,
+.journal-card > div {
+  padding: 24px;
+}
+
+.feature-card h2,
+.editorial-card h2,
+.journal-card h2,
+.service-grid h2,
+.about-layout h2,
+.contact-layout h2,
+.contact-band h2,
+.safety-banner h2 {
+  color: #294332;
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.feature-card > div > p:not(.eyebrow),
+.editorial-card > div > p:not(.eyebrow):not(.placeholder-note),
+.journal-card > div > p:not(.eyebrow),
+.service-grid article > p:not(.eyebrow),
+.about-layout p:not(.eyebrow),
+.contact-layout p:not(.eyebrow) {
+  color: #687363;
+  line-height: 1.75;
+}
+
+.feature-card span {
+  display: inline-block;
+  color: #72542d;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+.herb-profile-page {
+  background: #faf9f5;
+  max-width: 100%;
+}
+
+.herb-profile-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1180px;
+  margin: 0 auto 30px;
+  background: #eeeade;
+}
+
+.herb-profile-hero img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+
+.herb-profile-hero > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+}
+
+.herb-profile-page > .back-link,
+.herb-profile-page > .herb-profile-facts,
+.herb-profile-page > .herb-profile-sections,
+.herb-profile-page > .related-links,
+.herb-profile-page > .herb-references {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.related-links,
+.herb-profile-page .herb-references {
+  margin-top: 28px;
+  border-top: 1px solid #deddd3;
+  padding-top: 24px;
+}
+
+.related-links > div,
+.herb-profile-page .herb-references ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin-top: 15px;
+}
+
+.related-links a {
+  border: 1px solid #c9c7b9;
+  padding: 9px 12px;
+  color: #294634;
+  font-size: 11px;
+}
+
+.herb-profile-page .herb-references h2 {
+  color: #294332;
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+.herb-profile-page .herb-references a {
+  color: #72542d;
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+.safety-banner,
+.contact-band {
+  margin: 0 8% 80px;
+  padding: 45px;
+  background: #eeeade;
+  text-align: center;
+}
+
+.safety-banner p,
+.contact-band p {
+  max-width: 700px;
+  margin: 12px auto 24px;
+  color: #687363;
+  line-height: 1.8;
+}
+
+.service-grid article {
+  padding: 32px;
+  background: #f1f0e8;
+  border-top: 3px solid #c3a16d;
+}
+
+.about-layout,
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  padding: 80px 8%;
+}
+
+.about-layout article {
+  padding: 35px;
+  background: #f1f0e8;
+}
+
+.contact-layout {
+  background: #faf9f5;
+}
+
+.contact-layout > div {
+  align-self: start;
+}
+
+.contact-layout > div p {
+  line-height: 1.8;
+  margin: 12px 0;
+}
+
+.contact-layout a {
+  color: #72542d;
+  text-decoration: underline;
+}
+
+.contact-form {
+  display: grid;
+  gap: 16px;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 7px;
+  color: #526050;
+  font-size: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid #d5d4c8;
+  background: #fff;
+  padding: 13px;
+  font: inherit;
+  color: #253629;
+}
+
 /* SHOPPING CART */
 
 .cart-overlay {
@@ -1074,6 +1410,27 @@ button {
 
   .hero-content {
     padding-left: 9%;
+  }
+
+  .page-hero,
+  .detail-layout,
+  .herb-profile-hero,
+  .about-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .home-feature-grid,
+  .editorial-grid,
+  .journal-grid,
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-image,
+  .detail-image img {
+    min-height: 420px;
+    height: 420px;
   }
 }
 
@@ -1201,5 +1558,75 @@ button {
     flex-direction: column;
     align-items: flex-start;
     padding: 65px 8%;
+  }
+
+  .navigation {
+    justify-content: flex-start;
+  }
+
+  .page-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .page-hero-copy {
+    padding: 55px 8%;
+  }
+
+  .page-hero > img {
+    min-height: 240px;
+  }
+
+  .home-feature-grid,
+  .editorial-grid,
+  .journal-grid,
+  .service-grid,
+  .about-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .home-feature-grid,
+  .editorial-grid,
+  .journal-grid,
+  .service-grid {
+    padding: 55px 5%;
+  }
+
+  .detail-page {
+    padding: 35px 5% 65px;
+  }
+
+  .detail-layout {
+    gap: 20px;
+  }
+
+  .detail-image,
+  .detail-image img {
+    min-height: 300px;
+    height: 300px;
+  }
+
+  .herb-profile-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .herb-profile-hero img {
+    height: 260px;
+  }
+
+  .herb-profile-hero > div {
+    padding: 28px 22px;
+  }
+
+  .about-layout,
+  .contact-layout {
+    padding: 55px 5%;
+  }
+
+  .safety-banner,
+  .contact-band {
+    margin-left: 5%;
+    margin-right: 5%;
+    padding: 35px 20px;
   }
 }
