@@ -432,6 +432,475 @@ button {
   line-height: 1.8;
 }
 
+.topics {
+  grid-template-columns: 1fr;
+  gap: 34px;
+}
+
+.herb-library-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+  align-items: end;
+  gap: 42px;
+}
+
+.herb-library-intro h2 {
+  color: #f6f3e9;
+  font-size: clamp(36px, 5vw, 58px);
+}
+
+.herb-library-intro > div > p:last-child,
+.herb-featured-copy > p:not(.eyebrow):not(.herb-featured-scientific) {
+  color: #c4cbbd;
+  font-size: 13px;
+  line-height: 1.85;
+  margin-top: 16px;
+}
+
+.herb-search-label {
+  color: #d7ddcf;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  line-height: 1.6;
+}
+
+.herb-search {
+  display: block;
+  max-width: none;
+  margin: 8px 0 0;
+  background: #faf9f5;
+  border-color: #c3a16d;
+  color: #253629;
+}
+
+.herb-featured {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  min-height: 310px;
+  background: #294634;
+  border: 1px solid rgba(195, 161, 109, 0.35);
+}
+
+.herb-featured > img {
+  width: 100%;
+  height: 100%;
+  min-height: 310px;
+  object-fit: cover;
+}
+
+.herb-featured-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 35px clamp(24px, 5vw, 58px);
+}
+
+.herb-featured-copy .eyebrow {
+  margin-bottom: 12px;
+}
+
+.herb-featured-copy h3 {
+  color: #f6f3e9;
+  font: 400 clamp(30px, 4vw, 44px)/1.15 'Playfair Display', serif;
+}
+
+.herb-featured-scientific {
+  color: #c3a16d;
+  font-family: 'Playfair Display', serif;
+  margin-top: 7px;
+}
+
+.herb-featured-copy .primary-button {
+  margin-top: 22px;
+}
+
+.herb-library-controls {
+  display: grid;
+  gap: 26px;
+}
+
+.herb-control-label {
+  color: #c3a16d;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  margin-bottom: 11px;
+  text-transform: uppercase;
+}
+
+.herb-filters,
+.herb-alphabet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.herb-filter,
+.herb-alphabet button {
+  background: transparent;
+  border: 1px solid rgba(246, 243, 233, 0.32);
+  color: #f6f3e9;
+  min-height: 36px;
+  padding: 8px 12px;
+  font-size: 10px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.herb-filter:hover,
+.herb-alphabet button:not(:disabled):hover,
+.herb-filter.active,
+.herb-alphabet button.active {
+  background: #c3a16d;
+  border-color: #c3a16d;
+  color: #203c2d;
+}
+
+.herb-alphabet {
+  gap: 5px;
+}
+
+.herb-alphabet button {
+  min-width: 34px;
+  padding: 7px;
+}
+
+.herb-alphabet button:disabled {
+  color: rgba(246, 243, 233, 0.3);
+  cursor: not-allowed;
+}
+
+.herb-results-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid rgba(246, 243, 233, 0.2);
+  padding-bottom: 13px;
+}
+
+.herb-results-heading h3,
+.herb-evidence-note h3,
+.herb-related h3,
+.herb-references h3 {
+  color: #f6f3e9;
+  font: 400 25px 'Playfair Display', serif;
+}
+
+.herb-results-heading span {
+  color: #c4cbbd;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.herb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.herb-card {
+  min-width: 0;
+  background: #faf9f5;
+  color: #253629;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.herb-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.herb-card-open {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.herb-card-open:focus-visible,
+.herb-filter:focus-visible,
+.herb-alphabet button:focus-visible,
+.herb-dialog button:focus-visible {
+  outline: 2px solid #c3a16d;
+  outline-offset: 3px;
+}
+
+.herb-card-photo {
+  position: relative;
+  display: block;
+  height: 170px;
+  overflow: hidden;
+  background: #d9ddcf;
+}
+
+.herb-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+
+.herb-card:hover .herb-card-photo img {
+  transform: scale(1.04);
+}
+
+.herb-photo-label {
+  position: absolute;
+  bottom: 10px;
+  left: 11px;
+  background: rgba(25, 47, 35, 0.85);
+  color: #f6f3e9;
+  padding: 6px 8px;
+  font-size: 8px;
+  letter-spacing: 1.3px;
+}
+
+.herb-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 17px;
+}
+
+.herb-card-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #967546;
+  font-size: 8px;
+  letter-spacing: 0.8px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.herb-card-heading span:last-child {
+  text-align: right;
+}
+
+.herb-card-copy > strong {
+  color: #294332;
+  font: 400 22px/1.2 'Playfair Display', serif;
+  margin-top: 14px;
+}
+
+.herb-card-copy > i {
+  color: #7d846f;
+  font: italic 12px 'Playfair Display', serif;
+  margin-top: 5px;
+}
+
+.herb-card-region {
+  color: #687363;
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.herb-card-link {
+  color: #294634;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  margin-top: auto;
+  padding-top: 17px;
+}
+
+.herb-load-more {
+  justify-self: center;
+  border: 1px solid #c3a16d;
+  background: transparent;
+  color: #f6f3e9;
+  padding: 13px 22px;
+  font-size: 11px;
+}
+
+.herb-load-more:hover {
+  background: #c3a16d;
+  color: #203c2d;
+}
+
+.herb-no-results {
+  color: #d7ddcf;
+  padding: 24px 0;
+}
+
+.herb-evidence-note {
+  border-top: 1px solid rgba(246, 243, 233, 0.2);
+  padding-top: 26px;
+}
+
+.herb-evidence-note p,
+.herb-references > p {
+  color: #c4cbbd;
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 11px;
+  max-width: 900px;
+}
+
+.herb-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: 32px 18px;
+  background: rgba(13, 27, 19, 0.78);
+}
+
+.herb-dialog {
+  position: relative;
+  width: min(900px, 100%);
+  margin: auto;
+  background: #faf9f5;
+  color: #253629;
+  outline: none;
+}
+
+.herb-dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(25, 47, 35, 0.85);
+  color: white;
+  font-size: 25px;
+}
+
+.herb-profile-image {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 35vw, 360px);
+  object-fit: cover;
+}
+
+.herb-profile-content {
+  padding: clamp(22px, 5vw, 48px);
+}
+
+.herb-profile-content .eyebrow {
+  margin-bottom: 12px;
+}
+
+.herb-profile-content > h2 {
+  color: #294332;
+  font-size: clamp(34px, 5vw, 52px);
+}
+
+.herb-profile-scientific {
+  color: #7d846f;
+  font-family: 'Playfair Display', serif;
+  margin-top: 7px;
+}
+
+.herb-image-note {
+  color: #777b70;
+  font-size: 10px;
+  margin-top: 9px;
+}
+
+.herb-profile-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 26px 0;
+  padding: 20px 0;
+  border-top: 1px solid #deddd3;
+  border-bottom: 1px solid #deddd3;
+}
+
+.herb-profile-facts dt {
+  color: #a17b48;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+  text-transform: uppercase;
+}
+
+.herb-profile-facts dd {
+  color: #526050;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.herb-profile-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+}
+
+.herb-profile-field h3 {
+  color: #294332;
+  font: 400 18px 'Playfair Display', serif;
+  margin-bottom: 7px;
+}
+
+.herb-profile-field p {
+  color: #687363;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.herb-related,
+.herb-references {
+  border-top: 1px solid #deddd3;
+  margin-top: 27px;
+  padding-top: 21px;
+}
+
+.herb-related h3,
+.herb-references h3 {
+  color: #294332;
+}
+
+.herb-related > div,
+.herb-references ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  list-style: none;
+  margin-top: 13px;
+}
+
+.herb-related button {
+  border: 1px solid #c9c7b9;
+  background: transparent;
+  color: #294634;
+  padding: 9px 12px;
+  font-size: 10px;
+}
+
+.herb-related button:hover {
+  background: #294634;
+  border-color: #294634;
+  color: #fff;
+}
+
+.herb-references > p {
+  color: #687363;
+}
+
+.herb-references a {
+  color: #72542d;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.herb-references a:hover {
+  color: #294634;
+}
+
 /* WELLNESS SERVICES */
 
 .services-section {
@@ -551,6 +1020,28 @@ button {
   font-size: 11px;
 }
 
+.cart-quantity {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  margin: 8px 0;
+  border: 1px solid #c9c7b9;
+}
+
+.cart-quantity button {
+  width: 32px;
+  height: 32px;
+  color: #294634;
+  font-size: 16px;
+}
+
+.cart-quantity span {
+  min-width: 28px;
+  text-align: center;
+  color: #253629;
+  font-size: 12px;
+}
+
 .cart-total {
   display: flex;
   justify-content: space-between;
@@ -575,6 +1066,10 @@ button {
 
   .product-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .herb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero-content {
@@ -668,6 +1163,38 @@ button {
     grid-template-columns: 1fr;
     gap: 35px;
     padding: 60px 9%;
+  }
+
+  .herb-library-intro {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .herb-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .herb-featured > img {
+    min-height: 220px;
+    max-height: 280px;
+  }
+
+  .herb-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .herb-profile-facts,
+  .herb-profile-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .herb-dialog-backdrop {
+    padding: 0;
+  }
+
+  .herb-dialog {
+    margin: 0;
+    min-height: 100%;
   }
 
   .contact-section {
