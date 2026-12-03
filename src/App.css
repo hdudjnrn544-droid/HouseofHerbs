@@ -1881,3 +1881,421 @@ button {
     transition: none;
   }
 }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #d5d4c8;
+  border-radius: 50%;
+  background: transparent;
+  color: #294634;
+  font-size: 19px;
+}
+
+.theme-toggle:hover {
+  background: #eeeade;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #a17b48;
+  outline-offset: 3px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #e7e9de;
+  background: #000;
+}
+
+[data-theme="dark"] body {
+  background: #000;
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .header {
+  background: #080a08;
+  border-color: #354238;
+}
+
+[data-theme="dark"] .brand,
+[data-theme="dark"] .navigation a,
+[data-theme="dark"] .cart-button {
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .brand small {
+  color: #b6c0ad;
+}
+
+[data-theme="dark"] .navigation a.active,
+[data-theme="dark"] .navigation a:hover {
+  color: #d3b47c;
+}
+
+[data-theme="dark"] .cart-button,
+[data-theme="dark"] .theme-toggle {
+  border-color: #9baa91;
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background: #344337;
+}
+
+[data-theme="dark"] .hero,
+[data-theme="dark"] .shop-section,
+[data-theme="dark"] .page-shop,
+[data-theme="dark"] .detail-page,
+[data-theme="dark"] .contact-layout,
+[data-theme="dark"] .contact-section,
+[data-theme="dark"] .page-hero,
+[data-theme="dark"] .herb-profile-page,
+[data-theme="dark"] .herb-profile-hero,
+[data-theme="dark"] .detail-image {
+  background: #000;
+}
+
+[data-theme="dark"] .hero-content,
+[data-theme="dark"] .intro,
+[data-theme="dark"] .learn-content,
+[data-theme="dark"] .page-hero-copy {
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .hero h1,
+[data-theme="dark"] .intro h2,
+[data-theme="dark"] .section-heading h2,
+[data-theme="dark"] .learn-content h2,
+[data-theme="dark"] .services-section h2,
+[data-theme="dark"] .contact-section h2,
+[data-theme="dark"] .page-hero h1,
+[data-theme="dark"] .detail-copy h1,
+[data-theme="dark"] .detail-price,
+[data-theme="dark"] .herb-profile-hero h1,
+[data-theme="dark"] .herb-profile-field h3,
+[data-theme="dark"] .about-layout h2,
+[data-theme="dark"] .contact-layout h2 {
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .hero-description,
+[data-theme="dark"] .intro > p:last-child,
+[data-theme="dark"] .learn-content > p:not(.eyebrow),
+[data-theme="dark"] .services-section > p:not(.eyebrow),
+[data-theme="dark"] .contact-section p:not(.eyebrow),
+[data-theme="dark"] .page-hero-copy > p:last-child,
+[data-theme="dark"] .detail-copy > p:not(.eyebrow),
+[data-theme="dark"] .about-layout p:not(.eyebrow),
+[data-theme="dark"] .contact-layout p:not(.eyebrow),
+[data-theme="dark"] .product-info > p,
+[data-theme="dark"] .product-count {
+  color: #b8c1b4;
+}
+
+[data-theme="dark"] .section-heading .eyebrow,
+[data-theme="dark"] .page-hero .eyebrow {
+  color: #d3b47c;
+}
+
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .contact-form input,
+[data-theme="dark"] .contact-form textarea {
+  background: #202a22;
+  border-color: #526250;
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .filter {
+  border-color: #526250;
+  color: #dbe1d5;
+}
+
+[data-theme="dark"] .filter.active {
+  background: #c3a16d;
+  border-color: #c3a16d;
+  color: #172019;
+}
+
+[data-theme="dark"] .product-card,
+[data-theme="dark"] .herb-card,
+[data-theme="dark"] .feature-card,
+[data-theme="dark"] .editorial-card,
+[data-theme="dark"] .journal-card,
+[data-theme="dark"] .service-card,
+[data-theme="dark"] .about-layout article {
+  background: #202a22;
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .herb-card-photo,
+[data-theme="dark"] .product-image {
+  background: #111;
+}
+
+[data-theme="dark"] .herb-card-copy > strong {
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .herb-card-copy > i,
+[data-theme="dark"] .herb-card-region {
+  color: #bec8b9;
+}
+
+[data-theme="dark"] .herb-card-link {
+  color: #d3b47c;
+}
+
+[data-theme="dark"] .product-title h3,
+[data-theme="dark"] .product-title span,
+[data-theme="dark"] .feature-card h2,
+[data-theme="dark"] .editorial-card h2,
+[data-theme="dark"] .journal-card h2,
+[data-theme="dark"] .service-card h2 {
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .add-button {
+  border-color: #9baa91;
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .add-button:hover {
+  background: #c3a16d;
+  color: #172019;
+}
+
+[data-theme="dark"] .cart-panel {
+  background: #19231b;
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .herb-dialog {
+  background: #111;
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .cart-heading {
+  border-color: #354238;
+}
+
+[data-theme="dark"] .cart-heading button,
+[data-theme="dark"] .cart-item {
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .cart-item,
+[data-theme="dark"] .cart-total {
+  border-color: #354238;
+}
+
+[data-theme="dark"] .cart-quantity {
+  border-color: #526250;
+}
+
+[data-theme="dark"] .cart-quantity span {
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .demo-note,
+[data-theme="dark"] .placeholder-note,
+[data-theme="dark"] .contact-band,
+[data-theme="dark"] .safety-banner,
+[data-theme="dark"] .service-detail {
+  background: #263229;
+  color: #c4cdbf;
+}
+
+[data-theme="dark"] .herb-profile-facts {
+  border-color: #405044;
+}
+
+[data-theme="dark"] .herb-profile-facts dd,
+[data-theme="dark"] .herb-profile-field p,
+[data-theme="dark"] .herb-profile-scientific,
+[data-theme="dark"] .herb-image-note,
+[data-theme="dark"] .herb-references > p,
+[data-theme="dark"] .journal-article > div > p:not(.eyebrow),
+[data-theme="dark"] .service-detail > p:not(.eyebrow) {
+  color: #bec8b9;
+}
+
+[data-theme="dark"] .related-links,
+[data-theme="dark"] .herb-profile-page .herb-references {
+  border-color: #405044;
+}
+
+[data-theme="dark"] .related-links a {
+  border-color: #657461;
+  color: #e1e6d9;
+}
+
+[data-theme="dark"] .herb-profile-page .herb-references h2,
+[data-theme="dark"] .related-links h2,
+[data-theme="dark"] .service-detail h1,
+[data-theme="dark"] .service-detail h2,
+[data-theme="dark"] .journal-article h1 {
+  color: #e7e9de;
+}
+
+[data-theme="dark"] .back-link,
+[data-theme="dark"] .herb-profile-page .herb-references a {
+  color: #d3b47c;
+}
+
+[data-theme="dark"] .empty-message {
+  color: #c4cdbf;
+}
+
+@media (max-width: 650px) {
+  .header-actions {
+    margin-left: auto;
+  }
+}
+
+:root[data-theme="light"] {
+  --page-bg: #080a08;
+  --forest: #1b3021;
+  --surface: #14251a;
+  --surface-raised: #1c2d20;
+  --field-bg: #0c110d;
+  --line: #39483b;
+  --beige: #e7dfc9;
+  --beige-muted: #c6bea8;
+  --forest-hover: #28432e;
+}
+
+:root[data-theme="dark"] {
+  --page-bg: #000;
+  --forest: #17291d;
+  --surface: #101c13;
+  --surface-raised: #18251b;
+  --field-bg: #080a08;
+  --line: #344238;
+  --beige: #e7dfc9;
+  --beige-muted: #c6bea8;
+  --forest-hover: #243b29;
+}
+
+:root[data-theme] {
+  color-scheme: dark;
+  color: var(--beige);
+  background-color: var(--page-bg);
+}
+
+:root[data-theme] *:not(img):not(svg) {
+  color: var(--beige);
+  border-color: var(--line);
+}
+
+:root[data-theme] body,
+:root[data-theme] main,
+:root[data-theme] .header,
+:root[data-theme] .hero,
+:root[data-theme] .intro,
+:root[data-theme] .shop-section,
+:root[data-theme] .page-shop,
+:root[data-theme] .detail-page,
+:root[data-theme] .contact-layout,
+:root[data-theme] .contact-section,
+:root[data-theme] .page-hero,
+:root[data-theme] .herb-profile-page,
+:root[data-theme] .herb-profile-hero,
+:root[data-theme] .services-section,
+:root[data-theme] .learn-content,
+:root[data-theme] .about-layout,
+:root[data-theme] .journal-article {
+  background-color: var(--page-bg);
+}
+
+:root[data-theme] .announcement,
+:root[data-theme] .topics,
+:root[data-theme] .botanical-orbit,
+:root[data-theme] .footer {
+  background-color: var(--forest);
+}
+
+:root[data-theme] .product-card,
+:root[data-theme] .product-tag,
+:root[data-theme] .herb-card,
+:root[data-theme] .herb-featured,
+:root[data-theme] .feature-card,
+:root[data-theme] .editorial-card,
+:root[data-theme] .journal-card,
+:root[data-theme] .service-card,
+:root[data-theme] .service-grid article,
+:root[data-theme] .about-layout article,
+:root[data-theme] .service-detail,
+:root[data-theme] .safety-banner,
+:root[data-theme] .contact-band,
+:root[data-theme] .placeholder-note,
+:root[data-theme] .demo-note,
+:root[data-theme] .herb-dialog,
+:root[data-theme] .cart-panel {
+  background-color: var(--surface);
+}
+
+:root[data-theme] .product-tag {
+  background-color: var(--surface-raised);
+}
+
+:root[data-theme] .product-image,
+:root[data-theme] .herb-card-photo,
+:root[data-theme] .detail-image {
+  background-color: var(--field-bg);
+}
+
+:root[data-theme] .search-input,
+:root[data-theme] .contact-form input,
+:root[data-theme] .contact-form textarea {
+  background-color: var(--field-bg);
+  border-color: var(--line);
+}
+
+:root[data-theme] .cart-button,
+:root[data-theme] .theme-toggle,
+:root[data-theme] .filter,
+:root[data-theme] .herb-filter,
+:root[data-theme] .herb-alphabet button,
+:root[data-theme] .herb-load-more,
+:root[data-theme] .add-button,
+:root[data-theme] .herb-related button,
+:root[data-theme] .related-links a {
+  background-color: transparent;
+  border-color: var(--line);
+}
+
+:root[data-theme] .primary-button,
+:root[data-theme] .add-button:hover,
+:root[data-theme] .filter.active,
+:root[data-theme] .herb-filter.active,
+:root[data-theme] .herb-alphabet button.active,
+:root[data-theme] .herb-filter:hover,
+:root[data-theme] .herb-alphabet button:not(:disabled):hover,
+:root[data-theme] .herb-load-more:hover,
+:root[data-theme] .herb-related button:hover {
+  background-color: var(--forest);
+  border-color: var(--line);
+}
+
+:root[data-theme] .primary-button:hover,
+:root[data-theme] .theme-toggle:hover {
+  background-color: var(--forest-hover);
+}
+
+:root[data-theme] input::placeholder,
+:root[data-theme] textarea::placeholder {
+  color: var(--beige-muted);
+}
+
+:root[data-theme] *:focus-visible {
+  outline-color: var(--beige);
+}

@@ -9,11 +9,13 @@ const copyrightYear = new Date().getFullYear();
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo({ top: 0, behavior: "instant" }), [pathname]);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
   return null;
 }
 
-function Header({ cartCount, openCart }) {
+function Header({ cartCount, openCart, theme, onToggleTheme }) {
   const navItems = [
     ["/", "Home"],
     ["/shop", "Shop"],
@@ -43,9 +45,21 @@ function Header({ cartCount, openCart }) {
             </NavLink>
           ))}
         </nav>
-        <button className="cart-button" type="button" aria-haspopup="dialog" onClick={openCart}>
-          Bag ({cartCount})
-        </button>
+        <div className="header-actions">
+          <button
+            className="theme-toggle"
+            type="button"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-pressed={theme === "dark"}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            onClick={onToggleTheme}
+          >
+            <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
+          </button>
+          <button className="cart-button" type="button" aria-haspopup="dialog" onClick={openCart}>
+            Bag ({cartCount})
+          </button>
+        </div>
       </header>
     </>
   );
@@ -466,6 +480,15 @@ function ContactPage() {
 }
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      const savedTheme = window.localStorage.getItem("house-of-herbs-theme");
+      if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+    } catch {
+      // Fall back to the operating system preference when storage is unavailable.
+    }
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
   const [cart, setCart] = useState(() => {
     try {
       const savedCart = window.localStorage.getItem("house-of-herbs-cart");
@@ -483,6 +506,16 @@ function App() {
   const cartPanelRef = useRef(null);
 
   useEffect(() => window.localStorage.setItem("house-of-herbs-cart", JSON.stringify(cart)), [cart]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = "dark";
+    try {
+      window.localStorage.setItem("house-of-herbs-theme", theme);
+    } catch {
+      // The selected theme remains active for this page view.
+    }
+  }, [theme]);
 
   useEffect(() => {
     if (!cartOpen) return undefined;
@@ -514,7 +547,12 @@ function App() {
   return (
     <HashRouter>
       <ScrollToTop />
-      <Header cartCount={cartCount} openCart={() => setCartOpen(true)} />
+      <Header
+        cartCount={cartCount}
+        openCart={() => setCartOpen(true)}
+        theme={theme}
+        onToggleTheme={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+      />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/shop" element={<ShopPage addToCart={addToCart} />} />
