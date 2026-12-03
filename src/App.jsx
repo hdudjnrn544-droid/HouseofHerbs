@@ -23,6 +23,7 @@ function Header({ cartCount, openCart, theme, onToggleTheme }) {
     ["/wellness", "Wellness"],
     ["/recipes", "Recipes"],
     ["/journal", "Journal"],
+    ["/studio", "3D Studio"],
     ["/about", "About"],
     ["/contact", "Contact"]
   ];
@@ -161,6 +162,214 @@ function BotanicalOrbit() {
   );
 }
 
+const studioEffects = [
+  ["auto-spin", "Auto rotation"],
+  ["floating", "Floating display"],
+  ["leaf-sway", "Leaf sway"],
+  ["soft-shadow", "Soft shadow"],
+  ["spotlight", "Spotlight"],
+  ["wire-grid", "Wire grid"],
+  ["measurement", "Scale marks"],
+  ["xray", "X-ray glow"],
+  ["glass", "Glass layers"],
+  ["mirror", "Mirror view"],
+  ["outline", "Edge outline"],
+  ["particles", "Pollen particles"],
+  ["vignette", "Vignette"],
+  ["warm-light", "Warm light"],
+  ["cool-light", "Cool light"],
+  ["monochrome", "Monochrome"],
+  ["high-contrast", "High contrast"],
+  ["bloom", "Soft bloom"],
+  ["reflection", "Floor reflection"],
+  ["depth-lines", "Depth lines"],
+  ["parallax", "Parallax depth"],
+  ["slow-motion", "Slow-motion spin"],
+  ["reverse-spin", "Reverse spin"],
+  ["hover-lift", "Hover lift"],
+  ["breathing", "Breathing scale"],
+  ["soft-focus", "Soft focus"],
+  ["color-study", "Color study"],
+  ["diorama", "Diorama stage"],
+  ["night-glow", "Night glow"],
+  ["golden-edge", "Golden edge"]
+];
+
+const exclusiveStudioEffects = [
+  ["auto-spin", "reverse-spin", "floating"],
+  ["xray", "warm-light", "cool-light", "monochrome", "high-contrast", "bloom", "outline", "soft-focus", "color-study", "night-glow"],
+  ["wire-grid", "measurement", "depth-lines"]
+];
+
+const studioSpecimens = ["lavender", "rosemary", "turmeric", "chamomile", "peppermint"]
+  .map((id) => herbs.find((herb) => herb.id === id))
+  .filter(Boolean);
+
+const seasons = ["Spring", "Summer", "Autumn", "Winter"];
+const growthStages = ["Seed", "Sprout", "Leaf", "Flower"];
+const weatherOptions = ["Calm", "Breeze", "Rain"];
+
+function BotanicalStudioPage() {
+  const [specimenId, setSpecimenId] = useState(studioSpecimens[0]?.id ?? herbs[0].id);
+  const [activeEffects, setActiveEffects] = useState(["soft-shadow", "leaf-sway"]);
+  const [hour, setHour] = useState(10);
+  const [season, setSeason] = useState("Spring");
+  const [growth, setGrowth] = useState("Leaf");
+  const [weather, setWeather] = useState("Calm");
+  const [timeLapse, setTimeLapse] = useState(false);
+  const [rotation, setRotation] = useState({ x: -5, y: 0 });
+  const dragStart = useRef(null);
+  const specimen = herbs.find((herb) => herb.id === specimenId) ?? herbs[0];
+  const isNight = hour < 6 || hour >= 19;
+
+  useEffect(() => {
+    if (!timeLapse) return undefined;
+    const timer = window.setInterval(() => {
+      setHour((current) => (current + 1) % 24);
+      setGrowth((current) => growthStages[(growthStages.indexOf(current) + 1) % growthStages.length]);
+    }, 1800);
+    return () => window.clearInterval(timer);
+  }, [timeLapse]);
+
+  const toggleEffect = (effect) => {
+    setActiveEffects((current) => {
+      if (current.includes(effect)) return current.filter((item) => item !== effect);
+      if (effect === "slow-motion") {
+        return [...current.filter((item) => !["auto-spin", "reverse-spin", "floating"].includes(item)), "auto-spin", effect];
+      }
+      const exclusiveGroup = exclusiveStudioEffects.find((group) => group.includes(effect)) ?? [];
+      return [...current.filter((item) => !exclusiveGroup.includes(item)), effect];
+    });
+  };
+
+  const handlePointerDown = (event) => {
+    dragStart.current = { x: event.clientX, y: event.clientY };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerMove = (event) => {
+    if (!dragStart.current) return;
+    const dx = event.clientX - dragStart.current.x;
+    const dy = event.clientY - dragStart.current.y;
+    dragStart.current = { x: event.clientX, y: event.clientY };
+    setRotation((current) => ({
+      x: Math.max(-35, Math.min(35, current.x - dy * 0.35)),
+      y: current.y + dx * 0.45
+    }));
+  };
+
+  const sceneClasses = [
+    "studio-scene",
+    isNight ? "is-night" : "is-day",
+    `season-${season.toLowerCase()}`,
+    `weather-${weather.toLowerCase()}`,
+    `growth-${growth.toLowerCase()}`,
+    ...activeEffects.map((effect) => `effect-${effect}`)
+  ].join(" ");
+
+  return (
+    <main className="studio-page">
+      <header className="studio-heading">
+        <p className="eyebrow">BOTANICAL INTERACTIVE</p>
+        <h1>3D Botanical Studio</h1>
+        <p>Rotate a botanical study, explore 30 visual effects, and move through five time-based scene controls.</p>
+      </header>
+
+      <section className={sceneClasses} aria-label={`${specimen.commonName} interactive botanical scene`}>
+        <div
+          className="studio-viewer"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={() => { dragStart.current = null; }}
+          onPointerCancel={() => { dragStart.current = null; }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") setRotation((current) => ({ ...current, y: current.y - 12 }));
+            if (event.key === "ArrowRight") setRotation((current) => ({ ...current, y: current.y + 12 }));
+            if (event.key === "ArrowUp") setRotation((current) => ({ ...current, x: Math.max(-35, current.x - 8) }));
+            if (event.key === "ArrowDown") setRotation((current) => ({ ...current, x: Math.min(35, current.x + 8) }));
+          }}
+          role="img"
+          aria-label={`Interactive illustration of ${specimen.commonName}. Drag to rotate; use arrow keys to tilt.`}
+          tabIndex={0}
+          style={{ "--scene-rotate-x": `${rotation.x}deg`, "--scene-rotate-y": `${rotation.y}deg` }}
+        >
+          <div className="studio-backdrop" />
+          <span className="studio-grid-overlay" aria-hidden="true" />
+          <div className="studio-specimen">
+            <img src={specimen.image} alt="" draggable="false" onError={(event) => { event.currentTarget.src = fallbackImage; }} />
+            <span className="studio-specimen-label">{specimen.commonName}</span>
+          </div>
+          <span className="studio-weather-overlay" aria-hidden="true" />
+          <span className="studio-scene-meta">{season} · {growth} · {weather}</span>
+          <span className="studio-clock" aria-live="polite">{String(hour).padStart(2, "0")}:00</span>
+        </div>
+
+        <div className="studio-controls">
+          <label>
+            Choose a botanical
+            <select value={specimenId} onChange={(event) => setSpecimenId(event.target.value)}>
+              {studioSpecimens.map((herb) => <option key={herb.id} value={herb.id}>{herb.commonName}</option>)}
+            </select>
+          </label>
+          <button type="button" className="studio-reset" onClick={() => setRotation({ x: -5, y: 0 })}>Reset view</button>
+        </div>
+
+        <section className="studio-effects" aria-labelledby="studio-effects-title">
+          <div className="studio-section-heading">
+            <div><p className="eyebrow">THIRTY OPTIONAL EFFECTS</p><h2 id="studio-effects-title">Shape the 3D view</h2></div>
+            <span>{activeEffects.length} enabled</span>
+          </div>
+          <div className="studio-effect-grid">
+            {studioEffects.map(([id, label]) => (
+              <button
+                type="button"
+                key={id}
+                className={activeEffects.includes(id) ? "studio-effect active" : "studio-effect"}
+                aria-pressed={activeEffects.includes(id)}
+                onClick={() => toggleEffect(id)}
+              >
+                <span aria-hidden="true">{activeEffects.includes(id) ? "✓" : "+"}</span>{label}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="studio-time" aria-labelledby="studio-time-title">
+          <div className="studio-section-heading">
+            <div><p className="eyebrow">TIME-BASED SCENE CONTROLS</p><h2 id="studio-time-title">A living moment</h2></div>
+            <button type="button" className="studio-reset" aria-pressed={timeLapse} onClick={() => setTimeLapse((current) => !current)}>
+              {timeLapse ? "Pause time-lapse" : "Play time-lapse"}
+            </button>
+          </div>
+          <div className="studio-time-grid">
+            <label className="studio-time-control">
+              <span>1 · Daylight: {String(hour).padStart(2, "0")}:00</span>
+              <input type="range" min="0" max="23" value={hour} onChange={(event) => setHour(Number(event.target.value))} aria-label="Set scene time of day" />
+            </label>
+            <fieldset className="studio-time-control">
+              <legend>2 · Season</legend>
+              <div className="studio-choice-row">{seasons.map((item) => <button type="button" key={item} aria-pressed={season === item} className={season === item ? "active" : ""} onClick={() => setSeason(item)}>{item}</button>)}</div>
+            </fieldset>
+            <fieldset className="studio-time-control">
+              <legend>3 · Growth stage</legend>
+              <div className="studio-choice-row">{growthStages.map((item) => <button type="button" key={item} aria-pressed={growth === item} className={growth === item ? "active" : ""} onClick={() => setGrowth(item)}>{item}</button>)}</div>
+            </fieldset>
+            <fieldset className="studio-time-control">
+              <legend>4 · Weather</legend>
+              <div className="studio-choice-row">{weatherOptions.map((item) => <button type="button" key={item} aria-pressed={weather === item} className={weather === item ? "active" : ""} onClick={() => setWeather(item)}>{item}</button>)}</div>
+            </fieldset>
+            <p className="studio-time-control studio-disclaimer">
+              <strong>5 · Time-lapse</strong>
+              {timeLapse ? "Scene time and growth stage are advancing automatically." : "Play time-lapse to advance the scene time and growth stage."}
+            </p>
+          </div>
+        </section>
+        <p className="studio-note">Illustrative visual effects only. This is not a botanically accurate 3D model, real weather simulation, or medical guidance.</p>
+      </section>
+    </main>
+  );
+}
+
 function HomePage() {
   return (
     <>
@@ -207,33 +416,70 @@ function HomePage() {
   );
 }
 
-function ShopPage({ addToCart }) {
+function WishlistButton({ product, isSaved, toggleWishlist }) {
+  return (
+    <button
+      className={`wishlist-button${isSaved ? " is-saved" : ""}`}
+      type="button"
+      aria-label={isSaved ? `Remove ${product.name} from saved products` : `Save ${product.name} for later`}
+      aria-pressed={isSaved}
+      onClick={() => toggleWishlist(product.id)}
+    >
+      <span aria-hidden="true">{isSaved ? "♥" : "♡"}</span>
+    </button>
+  );
+}
+
+function ShopPage({ addToCart, savedProducts, toggleWishlist }) {
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
+  const [sortOrder, setSortOrder] = useState("featured");
+  const [savedOnly, setSavedOnly] = useState(false);
   const categories = ["All", "Teas", "Herbs", "Blends", "Wellness"];
-  const filtered = products.filter((product) =>
+  const matches = products.filter((product) =>
     (category === "All" || product.category === category) &&
-    product.name.toLowerCase().includes(search.toLowerCase())
+    (!savedOnly || savedProducts.includes(product.id)) &&
+    `${product.name} ${product.category} ${product.description}`.toLowerCase().includes(search.trim().toLowerCase())
   );
+  const filtered = [...matches].sort((a, b) => {
+    if (sortOrder === "name") return a.name.localeCompare(b.name);
+    if (sortOrder === "price-low") return a.price - b.price || a.id - b.id;
+    if (sortOrder === "price-high") return b.price - a.price || a.id - b.id;
+    return a.id - b.id;
+  });
 
   return (
     <main>
       <PageHero eyebrow="SHOP OUR COLLECTION" title="Botanical essentials." text="Curated plant products for tea, aromatics, culinary use, and everyday rituals." />
       <section className="shop-section page-shop">
         <div className="section-heading"><div><p className="eyebrow">THE APOTHECARY</p><h2>Explore the collection.</h2></div><span className="product-count">{filtered.length} PRODUCTS</span></div>
-        <input className="search-input" type="search" placeholder="Search our collection..." aria-label="Search the botanical collection" value={search} onChange={(event) => setSearch(event.target.value)} />
+        <div className="shop-tools">
+          <input className="search-input" type="search" placeholder="Search our collection..." aria-label="Search the botanical collection" value={search} onChange={(event) => setSearch(event.target.value)} />
+          <label className="sort-control">Sort products
+            <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}>
+              <option value="featured">Featured</option>
+              <option value="name">Name: A to Z</option>
+              <option value="price-low">Price: Low to high</option>
+              <option value="price-high">Price: High to low</option>
+            </select>
+          </label>
+        </div>
         <div className="filters">
           {categories.map((item) => (
             <button key={item} type="button" className={category === item ? "filter active" : "filter"} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>
           ))}
+          <button type="button" className={savedOnly ? "filter active" : "filter"} aria-pressed={savedOnly} onClick={() => setSavedOnly((current) => !current)}>Saved ({savedProducts.length})</button>
         </div>
         <div className="product-grid">
           {filtered.map((product) => (
             <article className="product-card" key={product.id}>
-              <Link className="product-image" to={`/shop/${product.id}`}>
-                <img src={product.image} alt={product.name} onError={(event) => { event.currentTarget.src = fallbackImage; }} />
-                <span className="product-tag">{product.category}</span>
-              </Link>
+              <div className="product-image">
+                <Link className="product-image-link" to={`/shop/${product.id}`} aria-label={`View ${product.name}`}>
+                  <img src={product.image} alt="" onError={(event) => { event.currentTarget.src = fallbackImage; }} />
+                  <span className="product-tag">{product.isPlaceholder ? "New concept" : product.category}</span>
+                </Link>
+                <WishlistButton product={product} isSaved={savedProducts.includes(product.id)} toggleWishlist={toggleWishlist} />
+              </div>
               <div className="product-info">
                 <div className="product-title"><h3><Link to={`/shop/${product.id}`}>{product.name}</Link></h3><span>${product.price.toFixed(2)}</span></div>
                 <p>{product.description}</p>
@@ -242,13 +488,13 @@ function ShopPage({ addToCart }) {
             </article>
           ))}
         </div>
-        {filtered.length === 0 && <p className="empty-message">No products found. Try another search.</p>}
+        {filtered.length === 0 && <p className="empty-message">{savedOnly && savedProducts.length === 0 ? "You have not saved any products yet. Select the heart on a product to save it." : "No products found. Try changing your search or filters."}</p>}
       </section>
     </main>
   );
 }
 
-function ProductPage({ addToCart }) {
+function ProductPage({ addToCart, savedProducts, toggleWishlist }) {
   const { productId } = useParams();
   const product = products.find((item) => item.id === Number(productId));
   if (!product) return <Navigate to="/shop" replace />;
@@ -261,8 +507,9 @@ function ProductPage({ addToCart }) {
         <div className="detail-copy">
           <p className="eyebrow">{product.category}</p><h1>{product.name}</h1><p className="detail-price">${product.price.toFixed(2)}</p>
           <p>{product.description}</p>
-          <p className="placeholder-note">Product availability and full ingredient details are placeholder information pending inventory and supplier verification.</p>
+          <p className="placeholder-note">{product.isPlaceholder ? "New concept listing. Ingredients, final pricing, and availability are illustrative placeholders pending supplier and inventory review." : "Product availability and full ingredient details are placeholder information pending inventory and supplier verification."}</p>
           <button className="primary-button" type="button" onClick={() => addToCart(product)}>Add to bag +</button>
+          <WishlistButton product={product} isSaved={savedProducts.includes(product.id)} toggleWishlist={toggleWishlist} />
         </div>
       </div>
     </article>
@@ -502,10 +749,27 @@ function App() {
       return [];
     }
   });
+  const [savedProducts, setSavedProducts] = useState(() => {
+    try {
+      const stored = JSON.parse(window.localStorage.getItem("house-of-herbs-saved-products") ?? "[]");
+      if (!Array.isArray(stored)) return [];
+      return products.filter((product) => stored.includes(product.id)).map((product) => product.id);
+    } catch {
+      return [];
+    }
+  });
   const [cartOpen, setCartOpen] = useState(false);
   const cartPanelRef = useRef(null);
 
   useEffect(() => window.localStorage.setItem("house-of-herbs-cart", JSON.stringify(cart)), [cart]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("house-of-herbs-saved-products", JSON.stringify(savedProducts));
+    } catch {
+      // Saved products remain available for the current page view.
+    }
+  }, [savedProducts]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -541,6 +805,7 @@ function App() {
   };
   const updateQuantity = (id, change) => setCart((current) => current.map((item) => item.id === id ? { ...item, quantity: item.quantity + change } : item).filter((item) => item.quantity > 0));
   const removeFromCart = (id) => setCart((current) => current.filter((item) => item.id !== id));
+  const toggleWishlist = (id) => setSavedProducts((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
@@ -555,8 +820,8 @@ function App() {
       />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/shop" element={<ShopPage addToCart={addToCart} />} />
-        <Route path="/shop/:productId" element={<ProductPage addToCart={addToCart} />} />
+        <Route path="/shop" element={<ShopPage addToCart={addToCart} savedProducts={savedProducts} toggleWishlist={toggleWishlist} />} />
+        <Route path="/shop/:productId" element={<ProductPage addToCart={addToCart} savedProducts={savedProducts} toggleWishlist={toggleWishlist} />} />
         <Route path="/herbs" element={<HerbLibrary />} />
         <Route path="/herbs/:herbId" element={<HerbProfilePage />} />
         <Route path="/wellness" element={<WellnessPage />} />
@@ -565,6 +830,7 @@ function App() {
         <Route path="/journal" element={<JournalPage />} />
         <Route path="/journal/:articleId" element={<JournalArticlePage />} />
         <Route path="/wellness/:serviceId" element={<WellnessServicePage />} />
+        <Route path="/studio" element={<BotanicalStudioPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
