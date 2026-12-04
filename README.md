@@ -1,16 +1,31 @@
-# React + Vite
+# House of Herbs
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React, Vite, and Express storefront with a local SQLite-backed account service.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+`npm run dev` starts the Vite website and Express API together. Open the URL printed by Vite. SQLite creates `data/houseofherbs.sqlite` on first run; the database directory is excluded from Git.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Accounts and database
 
-## Expanding the Oxlint configuration
+- Sign up with a name, email, and password of at least 10 characters.
+- Passwords are stored as scrypt hashes. Login sessions use random, HttpOnly, SameSite cookies and expire after 30 days.
+- To store the SQLite database somewhere else, set `SQLITE_PATH` to an absolute file path. Set `API_PORT` to change the API port from `3001`.
+- Account recovery and email verification are not configured.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Build, tests, and lint
+
+```sh
+npm run build
+npm test
+npm run lint
+```
+
+## Hosting
+
+The current GitHub Pages workflow only deploys static files and cannot run Express or SQLite. To make accounts available to visitors, build and run the Node server on a host with persistent disk storage for SQLite (`npm run build`, then `NODE_ENV=production npm start`). The server serves the built app under `/HouseofHerbs/` and its API from the same origin. Deploying the existing GitHub Pages site alone will not provide working account storage.

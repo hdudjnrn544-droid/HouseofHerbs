@@ -7,5 +7,12 @@ export default defineConfig({
   devtools: {
     apply: 'serve',
   },
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:3001',
+      },
+    },
+  },
   plugins: [react()],
 })

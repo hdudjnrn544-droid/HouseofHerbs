@@ -4,6 +4,10 @@ import HerbLibrary from "./HerbLibrary.jsx";
 import { herbs } from "./herbs.js";
 import { products } from "./products.js";
 import fallbackImage from "./assets/hero.png";
+import PyramidLoader from "./PyramidLoader.jsx";
+import { AuthProvider } from "./auth/AuthProvider.jsx";
+import useAuth from "./auth/useAuth.js";
+import { LoginPage, SignupPage } from "./auth/AuthPages.jsx";
 
 const copyrightYear = new Date().getFullYear();
 
@@ -15,22 +19,46 @@ function ScrollToTop() {
   return null;
 }
 
+function RouteTransitionLoader() {
+  const { pathname } = useLocation();
+  const [isLoading, setIsLoading] = useState(false);
+  const hasMounted = useRef(false);
+
+  useEffect(() => {
+    if (!hasMounted.current) {
+      hasMounted.current = true;
+      return undefined;
+    }
+
+    setIsLoading(true);
+    const timeoutId = window.setTimeout(() => setIsLoading(false), 600);
+    return () => window.clearTimeout(timeoutId);
+  }, [pathname]);
+
+  if (!isLoading) return null;
+
+  return (
+    <div className="route-transition-overlay" role="status" aria-label="Loading page">
+      <span className="visually-hidden">Loading page</span>
+      <PyramidLoader />
+    </div>
+  );
+}
+
 function Header({ cartCount, openCart, theme, onToggleTheme }) {
+  const { user, signOut } = useAuth();
+  const [logoutError, setLogoutError] = useState("");
   const navItems = [
     ["/", "Home"],
     ["/shop", "Shop"],
     ["/herbs", "Herb Library"],
     ["/wellness", "Wellness"],
     ["/recipes", "Recipes"],
-    ["/journal", "Journal"],
-    ["/studio", "3D Studio"],
     ["/about", "About"],
     ["/contact", "Contact"]
   ];
 
   return (
-    <>
-      <div className="announcement">A MORE NATURAL WAY TO EXPLORE WELLNESS</div>
       <header className="header">
         <Link className="brand" to="/">
           <span className="brand-mark">H</span>
@@ -47,6 +75,30 @@ function Header({ cartCount, openCart, theme, onToggleTheme }) {
           ))}
         </nav>
         <div className="header-actions">
+          {user ? (
+            <>
+              <span className="account-name">{user.name}</span>
+              <button
+                className="account-link"
+                type="button"
+                onClick={async () => {
+                  setLogoutError("");
+                  try {
+                    await signOut();
+                  } catch (error) {
+                    setLogoutError(error.message);
+                  }
+                }}
+              >
+                Log out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link className="account-link login-link" to="/login">Log in</Link>
+              <Link className="account-link signup-link" to="/signup">Sign up</Link>
+            </>
+          )}
           <button
             className="theme-toggle"
             type="button"
@@ -60,9 +112,9 @@ function Header({ cartCount, openCart, theme, onToggleTheme }) {
           <button className="cart-button" type="button" aria-haspopup="dialog" onClick={openCart}>
             Bag ({cartCount})
           </button>
+          {logoutError && <p className="header-auth-error" role="alert">{logoutError}</p>}
         </div>
       </header>
-    </>
   );
 }
 
@@ -162,214 +214,6 @@ function BotanicalOrbit() {
   );
 }
 
-const studioEffects = [
-  ["auto-spin", "Auto rotation"],
-  ["floating", "Floating display"],
-  ["leaf-sway", "Leaf sway"],
-  ["soft-shadow", "Soft shadow"],
-  ["spotlight", "Spotlight"],
-  ["wire-grid", "Wire grid"],
-  ["measurement", "Scale marks"],
-  ["xray", "X-ray glow"],
-  ["glass", "Glass layers"],
-  ["mirror", "Mirror view"],
-  ["outline", "Edge outline"],
-  ["particles", "Pollen particles"],
-  ["vignette", "Vignette"],
-  ["warm-light", "Warm light"],
-  ["cool-light", "Cool light"],
-  ["monochrome", "Monochrome"],
-  ["high-contrast", "High contrast"],
-  ["bloom", "Soft bloom"],
-  ["reflection", "Floor reflection"],
-  ["depth-lines", "Depth lines"],
-  ["parallax", "Parallax depth"],
-  ["slow-motion", "Slow-motion spin"],
-  ["reverse-spin", "Reverse spin"],
-  ["hover-lift", "Hover lift"],
-  ["breathing", "Breathing scale"],
-  ["soft-focus", "Soft focus"],
-  ["color-study", "Color study"],
-  ["diorama", "Diorama stage"],
-  ["night-glow", "Night glow"],
-  ["golden-edge", "Golden edge"]
-];
-
-const exclusiveStudioEffects = [
-  ["auto-spin", "reverse-spin", "floating"],
-  ["xray", "warm-light", "cool-light", "monochrome", "high-contrast", "bloom", "outline", "soft-focus", "color-study", "night-glow"],
-  ["wire-grid", "measurement", "depth-lines"]
-];
-
-const studioSpecimens = ["lavender", "rosemary", "turmeric", "chamomile", "peppermint"]
-  .map((id) => herbs.find((herb) => herb.id === id))
-  .filter(Boolean);
-
-const seasons = ["Spring", "Summer", "Autumn", "Winter"];
-const growthStages = ["Seed", "Sprout", "Leaf", "Flower"];
-const weatherOptions = ["Calm", "Breeze", "Rain"];
-
-function BotanicalStudioPage() {
-  const [specimenId, setSpecimenId] = useState(studioSpecimens[0]?.id ?? herbs[0].id);
-  const [activeEffects, setActiveEffects] = useState(["soft-shadow", "leaf-sway"]);
-  const [hour, setHour] = useState(10);
-  const [season, setSeason] = useState("Spring");
-  const [growth, setGrowth] = useState("Leaf");
-  const [weather, setWeather] = useState("Calm");
-  const [timeLapse, setTimeLapse] = useState(false);
-  const [rotation, setRotation] = useState({ x: -5, y: 0 });
-  const dragStart = useRef(null);
-  const specimen = herbs.find((herb) => herb.id === specimenId) ?? herbs[0];
-  const isNight = hour < 6 || hour >= 19;
-
-  useEffect(() => {
-    if (!timeLapse) return undefined;
-    const timer = window.setInterval(() => {
-      setHour((current) => (current + 1) % 24);
-      setGrowth((current) => growthStages[(growthStages.indexOf(current) + 1) % growthStages.length]);
-    }, 1800);
-    return () => window.clearInterval(timer);
-  }, [timeLapse]);
-
-  const toggleEffect = (effect) => {
-    setActiveEffects((current) => {
-      if (current.includes(effect)) return current.filter((item) => item !== effect);
-      if (effect === "slow-motion") {
-        return [...current.filter((item) => !["auto-spin", "reverse-spin", "floating"].includes(item)), "auto-spin", effect];
-      }
-      const exclusiveGroup = exclusiveStudioEffects.find((group) => group.includes(effect)) ?? [];
-      return [...current.filter((item) => !exclusiveGroup.includes(item)), effect];
-    });
-  };
-
-  const handlePointerDown = (event) => {
-    dragStart.current = { x: event.clientX, y: event.clientY };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const handlePointerMove = (event) => {
-    if (!dragStart.current) return;
-    const dx = event.clientX - dragStart.current.x;
-    const dy = event.clientY - dragStart.current.y;
-    dragStart.current = { x: event.clientX, y: event.clientY };
-    setRotation((current) => ({
-      x: Math.max(-35, Math.min(35, current.x - dy * 0.35)),
-      y: current.y + dx * 0.45
-    }));
-  };
-
-  const sceneClasses = [
-    "studio-scene",
-    isNight ? "is-night" : "is-day",
-    `season-${season.toLowerCase()}`,
-    `weather-${weather.toLowerCase()}`,
-    `growth-${growth.toLowerCase()}`,
-    ...activeEffects.map((effect) => `effect-${effect}`)
-  ].join(" ");
-
-  return (
-    <main className="studio-page">
-      <header className="studio-heading">
-        <p className="eyebrow">BOTANICAL INTERACTIVE</p>
-        <h1>3D Botanical Studio</h1>
-        <p>Rotate a botanical study, explore 30 visual effects, and move through five time-based scene controls.</p>
-      </header>
-
-      <section className={sceneClasses} aria-label={`${specimen.commonName} interactive botanical scene`}>
-        <div
-          className="studio-viewer"
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={() => { dragStart.current = null; }}
-          onPointerCancel={() => { dragStart.current = null; }}
-          onKeyDown={(event) => {
-            if (event.key === "ArrowLeft") setRotation((current) => ({ ...current, y: current.y - 12 }));
-            if (event.key === "ArrowRight") setRotation((current) => ({ ...current, y: current.y + 12 }));
-            if (event.key === "ArrowUp") setRotation((current) => ({ ...current, x: Math.max(-35, current.x - 8) }));
-            if (event.key === "ArrowDown") setRotation((current) => ({ ...current, x: Math.min(35, current.x + 8) }));
-          }}
-          role="img"
-          aria-label={`Interactive illustration of ${specimen.commonName}. Drag to rotate; use arrow keys to tilt.`}
-          tabIndex={0}
-          style={{ "--scene-rotate-x": `${rotation.x}deg`, "--scene-rotate-y": `${rotation.y}deg` }}
-        >
-          <div className="studio-backdrop" />
-          <span className="studio-grid-overlay" aria-hidden="true" />
-          <div className="studio-specimen">
-            <img src={specimen.image} alt="" draggable="false" onError={(event) => { event.currentTarget.src = fallbackImage; }} />
-            <span className="studio-specimen-label">{specimen.commonName}</span>
-          </div>
-          <span className="studio-weather-overlay" aria-hidden="true" />
-          <span className="studio-scene-meta">{season} · {growth} · {weather}</span>
-          <span className="studio-clock" aria-live="polite">{String(hour).padStart(2, "0")}:00</span>
-        </div>
-
-        <div className="studio-controls">
-          <label>
-            Choose a botanical
-            <select value={specimenId} onChange={(event) => setSpecimenId(event.target.value)}>
-              {studioSpecimens.map((herb) => <option key={herb.id} value={herb.id}>{herb.commonName}</option>)}
-            </select>
-          </label>
-          <button type="button" className="studio-reset" onClick={() => setRotation({ x: -5, y: 0 })}>Reset view</button>
-        </div>
-
-        <section className="studio-effects" aria-labelledby="studio-effects-title">
-          <div className="studio-section-heading">
-            <div><p className="eyebrow">THIRTY OPTIONAL EFFECTS</p><h2 id="studio-effects-title">Shape the 3D view</h2></div>
-            <span>{activeEffects.length} enabled</span>
-          </div>
-          <div className="studio-effect-grid">
-            {studioEffects.map(([id, label]) => (
-              <button
-                type="button"
-                key={id}
-                className={activeEffects.includes(id) ? "studio-effect active" : "studio-effect"}
-                aria-pressed={activeEffects.includes(id)}
-                onClick={() => toggleEffect(id)}
-              >
-                <span aria-hidden="true">{activeEffects.includes(id) ? "✓" : "+"}</span>{label}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="studio-time" aria-labelledby="studio-time-title">
-          <div className="studio-section-heading">
-            <div><p className="eyebrow">TIME-BASED SCENE CONTROLS</p><h2 id="studio-time-title">A living moment</h2></div>
-            <button type="button" className="studio-reset" aria-pressed={timeLapse} onClick={() => setTimeLapse((current) => !current)}>
-              {timeLapse ? "Pause time-lapse" : "Play time-lapse"}
-            </button>
-          </div>
-          <div className="studio-time-grid">
-            <label className="studio-time-control">
-              <span>1 · Daylight: {String(hour).padStart(2, "0")}:00</span>
-              <input type="range" min="0" max="23" value={hour} onChange={(event) => setHour(Number(event.target.value))} aria-label="Set scene time of day" />
-            </label>
-            <fieldset className="studio-time-control">
-              <legend>2 · Season</legend>
-              <div className="studio-choice-row">{seasons.map((item) => <button type="button" key={item} aria-pressed={season === item} className={season === item ? "active" : ""} onClick={() => setSeason(item)}>{item}</button>)}</div>
-            </fieldset>
-            <fieldset className="studio-time-control">
-              <legend>3 · Growth stage</legend>
-              <div className="studio-choice-row">{growthStages.map((item) => <button type="button" key={item} aria-pressed={growth === item} className={growth === item ? "active" : ""} onClick={() => setGrowth(item)}>{item}</button>)}</div>
-            </fieldset>
-            <fieldset className="studio-time-control">
-              <legend>4 · Weather</legend>
-              <div className="studio-choice-row">{weatherOptions.map((item) => <button type="button" key={item} aria-pressed={weather === item} className={weather === item ? "active" : ""} onClick={() => setWeather(item)}>{item}</button>)}</div>
-            </fieldset>
-            <p className="studio-time-control studio-disclaimer">
-              <strong>5 · Time-lapse</strong>
-              {timeLapse ? "Scene time and growth stage are advancing automatically." : "Play time-lapse to advance the scene time and growth stage."}
-            </p>
-          </div>
-        </section>
-        <p className="studio-note">Illustrative visual effects only. This is not a botanically accurate 3D model, real weather simulation, or medical guidance.</p>
-      </section>
-    </main>
-  );
-}
-
 function HomePage() {
   return (
     <>
@@ -385,11 +229,6 @@ function HomePage() {
         </div>
         <div className="hero-image"><div className="image-caption"><span>THE BOTANICAL COLLECTION</span><span>01 / 04</span></div></div>
       </section>
-      <section className="intro">
-        <p className="eyebrow">WELCOME TO HOUSE OF HERBS</p>
-        <h2>A little closer to nature.</h2>
-        <p>A place to discover herbs, explore botanical products, and build a more intentional relationship with wellness.</p>
-      </section>
       <BotanicalOrbit />
       <section className="learn-section">
         <div className="learn-image"></div>
@@ -403,8 +242,7 @@ function HomePage() {
       <section className="home-feature-grid">
         {[
           ["/shop", "Our Collection", "Explore teas, herbs, botanical blends, and wellness essentials.", products[0].image],
-          ["/recipes", "Recipes & Remedies", "Discover thoughtful plant-inspired preparations with clear safety context.", "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=900"],
-          ["/journal", "Botanical Journal", "Read stories about plants, seasonal rituals, and sustainable sourcing.", "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900"]
+          ["/recipes", "Recipes & Remedies", "Discover thoughtful plant-inspired preparations with clear safety context.", "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=900"]
         ].map(([to, title, text, image]) => (
           <Link className="feature-card" to={to} key={title}>
             <img src={image} alt="" onError={(event) => { event.currentTarget.src = fallbackImage; }} />
@@ -602,54 +440,6 @@ function RecipeDetailPage() {
   );
 }
 
-const journalPosts = [
-  { id: "medicinal-gardens", title: "The quiet life of medicinal gardens", category: "Cultivation", image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900", text: "Placeholder editorial: a seasonal look at how thoughtful cultivation supports plant quality and biodiversity." },
-  { id: "botanical-labels", title: "Reading a botanical label", category: "Education", image: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=900", text: "Placeholder editorial: understand common names, scientific names, plant parts, and evidence labels." },
-  { id: "responsible-sourcing", title: "A considered approach to sourcing", category: "Sourcing", image: "https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=900", text: "Placeholder editorial: sustainable sourcing, traceability, and the questions to ask suppliers." }
-];
-
-function JournalPage() {
-  return (
-    <main>
-      <PageHero eyebrow="BOTANICAL JOURNAL" title="Notes from the apothecary." text="Stories, plant knowledge, and responsible ideas for a closer relationship with nature." />
-      <section className="journal-grid">
-        {journalPosts.map((post) => (
-          <Link className="journal-card" to={`/journal/${post.id}`} key={post.id}>
-            <img src={post.image} alt="" onError={(event) => { event.currentTarget.src = fallbackImage; }} />
-            <div><p className="eyebrow">{post.category}</p><h2>{post.title}</h2><p>{post.text}</p><span className="feature-card-link">Read article ↗</span></div>
-          </Link>
-        ))}
-      </section>
-    </main>
-  );
-}
-
-function JournalArticlePage() {
-  const { articleId } = useParams();
-  const article = journalPosts.find((post) => post.id === articleId);
-  if (!article) return <Navigate to="/journal" replace />;
-
-  return (
-    <main>
-      <article className="detail-page">
-        <Link className="back-link" to="/journal">← Back to journal</Link>
-        <div className="journal-article">
-          <img src={article.image} alt="" onError={(event) => { event.currentTarget.src = fallbackImage; }} />
-          <div>
-            <p className="eyebrow">{article.category} · BOTANICAL JOURNAL</p>
-            <h1>{article.title}</h1>
-            <p className="journal-lead">{article.text}</p>
-            <p className="placeholder-note">This article is placeholder editorial content and should be reviewed and completed by the House of Herbs team before publication.</p>
-            <p>Plant knowledge depends on accurate identification, transparent sourcing, and clear evidence. This page is a starting point for the topic, not a substitute for expert review or professional advice.</p>
-            <p>We will expand this article with researched references, regional context, and practical guidance once the underlying information has been verified.</p>
-            <Link className="primary-button" to="/herbs">Explore the Herb Library</Link>
-          </div>
-        </div>
-      </article>
-    </main>
-  );
-}
-
 const wellnessServices = [
   { id: "botanical-education", title: "Botanical Education", text: "Placeholder service page content. Provide educational guidance on plants, teas, and traditional contexts." },
   { id: "product-discovery", title: "Product Discovery", text: "Placeholder service page content. Explore collection categories and identify questions to discuss with a qualified professional." },
@@ -810,8 +600,10 @@ function App() {
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
+    <AuthProvider>
     <HashRouter>
       <ScrollToTop />
+      <RouteTransitionLoader />
       <Header
         cartCount={cartCount}
         openCart={() => setCartOpen(true)}
@@ -827,12 +619,11 @@ function App() {
         <Route path="/wellness" element={<WellnessPage />} />
         <Route path="/recipes" element={<RecipesPage />} />
         <Route path="/recipes/:recipeId" element={<RecipeDetailPage />} />
-        <Route path="/journal" element={<JournalPage />} />
-        <Route path="/journal/:articleId" element={<JournalArticlePage />} />
         <Route path="/wellness/:serviceId" element={<WellnessServicePage />} />
-        <Route path="/studio" element={<BotanicalStudioPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Footer />
@@ -859,6 +650,7 @@ function App() {
         </div>
       )}
     </HashRouter>
+    </AuthProvider>
   );
 }
 
